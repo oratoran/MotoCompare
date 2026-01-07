@@ -1,0 +1,267 @@
+
+import { GoogleGenAI, Type } from "@google/genai";
+import { MotorcycleSpecs, Brand } from "../types";
+
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+
+// Popularity based order: Honda, Yamaha, Kawasaki, BMW, Ducati, KTM, Suzuki, Triumph, Harley-Davidson, Bajaj
+export const BRANDS: Brand[] = [
+  { name: "Honda", logo: "fa-solid fa-h", origin: "Japan", activeModels: 42 },
+  { name: "Yamaha", logo: "fa-solid fa-y", origin: "Japan", activeModels: 36 },
+  { name: "Kawasaki", logo: "fa-solid fa-k", origin: "Japan", activeModels: 28 },
+  { name: "BMW", logo: "fa-solid fa-b", origin: "Germany", activeModels: 24 },
+  { name: "Ducati", logo: "fa-solid fa-shield-halved", origin: "Italy", activeModels: 18 },
+  { name: "KTM", logo: "fa-solid fa-k", origin: "Austria", activeModels: 22 },
+  { name: "Suzuki", logo: "fa-solid fa-s", origin: "Japan", activeModels: 20 },
+  { name: "Triumph", logo: "fa-solid fa-t", origin: "UK", activeModels: 16 },
+  { name: "Harley-Davidson", logo: "fa-solid fa-h", origin: "USA", activeModels: 14 },
+  { name: "Bajaj", logo: "fa-solid fa-motorcycle", origin: "India", activeModels: 12 },
+];
+
+export const MOCK_DATABASE: MotorcycleSpecs[] = [
+  {
+    brand: "Honda",
+    model: "Forza 125",
+    year: 2024,
+    category: "GT Scooter",
+    engine_type: "Single Cylinder",
+    engine_cc: 125,
+    power_hp: 14.7,
+    torque_nm: 12.3,
+    fuel_capacity_liters: 11.7,
+    fuel_economy_kmpl: 42,
+    wet_weight_kg: 161,
+    seat_height_mm: 780,
+    top_speed_kmh: 108,
+    compression_ratio: "11.5:1",
+    transmission: "CVT",
+    front_brakes: "Single disc",
+    rear_brakes: "Single disc",
+    front_suspension: "Telescopic fork",
+    rear_suspension: "Twin shock",
+    estimated_price_usd: 5400,
+    isVerified: true,
+    description: "Premium GT styling meets A1-class accessibility. High-end features for daily rides.",
+    source: 'database',
+    image_url: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=800&auto=format&fit=crop",
+    license_class: 'A1'
+  },
+  {
+    brand: "Yamaha",
+    model: "NMAX 125",
+    year: 2024,
+    category: "Scooter",
+    engine_type: "Single Cylinder",
+    engine_cc: 125,
+    power_hp: 12.2,
+    torque_nm: 11.2,
+    fuel_capacity_liters: 7.1,
+    fuel_economy_kmpl: 45,
+    wet_weight_kg: 131,
+    seat_height_mm: 765,
+    top_speed_kmh: 105,
+    compression_ratio: "11.2:1",
+    transmission: "V-Belt Automatic",
+    front_brakes: "Single disc",
+    rear_brakes: "Single disc",
+    front_suspension: "Telescopic fork",
+    rear_suspension: "Unit swing",
+    estimated_price_usd: 3800,
+    isVerified: true,
+    description: "The ultimate urban commuter. Compact, agile, and incredibly fuel-efficient.",
+    source: 'database',
+    image_url: "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?q=80&w=800&auto=format&fit=crop",
+    license_class: 'A1'
+  },
+  {
+    brand: "BMW",
+    model: "R1300GS",
+    year: 2024,
+    category: "Adventure",
+    engine_type: "Boxer Twin",
+    engine_cc: 1300,
+    power_hp: 145,
+    torque_nm: 149,
+    fuel_capacity_liters: 19,
+    fuel_economy_kmpl: 20,
+    wet_weight_kg: 237,
+    seat_height_mm: 850,
+    top_speed_kmh: 225,
+    compression_ratio: "13.3:1",
+    transmission: "6-speed",
+    front_brakes: "Dual disc",
+    rear_brakes: "Single disc",
+    front_suspension: "EVO Telelever",
+    rear_suspension: "EVO Paralever",
+    estimated_price_usd: 18895,
+    isVerified: true,
+    description: "The next generation of the world's most successful adventure bike.",
+    source: 'database',
+    image_url: "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=800&auto=format&fit=crop",
+    license_class: 'A'
+  },
+  {
+    brand: "KTM",
+    model: "390 Duke",
+    year: 2024,
+    category: "Naked",
+    engine_type: "Single Cylinder",
+    engine_cc: 399,
+    power_hp: 44.2,
+    torque_nm: 39,
+    fuel_capacity_liters: 15,
+    fuel_economy_kmpl: 28,
+    wet_weight_kg: 165,
+    seat_height_mm: 820,
+    top_speed_kmh: 170,
+    compression_ratio: "12.6:1",
+    transmission: "6-speed",
+    front_brakes: "Single disc",
+    rear_brakes: "Single disc",
+    front_suspension: "WP Apex USD",
+    rear_suspension: "WP Apex Monoshock",
+    estimated_price_usd: 5899,
+    isVerified: true,
+    description: "The Corner Rocket. Pure aggression and lightweight performance for A2 riders.",
+    source: 'database',
+    image_url: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=800&auto=format&fit=crop",
+    license_class: 'A2'
+  },
+  {
+    brand: "Bajaj",
+    model: "Pulsar NS125",
+    year: 2024,
+    category: "Naked",
+    engine_type: "Single Cylinder DTS-i",
+    engine_cc: 124.4,
+    power_hp: 12,
+    torque_nm: 11,
+    fuel_capacity_liters: 12,
+    fuel_economy_kmpl: 50,
+    wet_weight_kg: 144,
+    seat_height_mm: 805,
+    top_speed_kmh: 103,
+    compression_ratio: "10.5:1",
+    transmission: "5-speed",
+    front_brakes: "Single disc",
+    rear_brakes: "Drum",
+    front_suspension: "Telescopic",
+    rear_suspension: "Nitrox Monoshock",
+    estimated_price_usd: 1400,
+    isVerified: true,
+    description: "Sporty DNA in a 125cc package. High performance for the entry-level segment.",
+    source: 'database',
+    image_url: "https://images.unsplash.com/photo-1622185135505-2d795003994a?q=80&w=800&auto=format&fit=crop",
+    license_class: 'A1'
+  },
+  {
+    brand: "Yamaha",
+    model: "MT-03",
+    year: 2024,
+    category: "Hyper Naked",
+    engine_type: "Parallel Twin",
+    engine_cc: 321,
+    power_hp: 42,
+    torque_nm: 29.6,
+    fuel_capacity_liters: 14,
+    fuel_economy_kmpl: 26,
+    wet_weight_kg: 168,
+    seat_height_mm: 780,
+    top_speed_kmh: 180,
+    compression_ratio: "11.2:1",
+    transmission: "6-speed",
+    front_brakes: "Single disc",
+    rear_brakes: "Single disc",
+    front_suspension: "USD fork",
+    rear_suspension: "Swingarm",
+    estimated_price_usd: 4999,
+    isVerified: true,
+    description: "Dark Lightning. The perfect gateway to the MT series for A2 riders.",
+    source: 'database',
+    image_url: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=800&auto=format&fit=crop",
+    license_class: 'A2'
+  },
+  {
+    brand: "Ducati",
+    model: "Panigale V4",
+    year: 2024,
+    category: "Superbike",
+    engine_type: "V4 Desmosedici",
+    engine_cc: 1103,
+    power_hp: 215,
+    torque_nm: 124,
+    fuel_capacity_liters: 17,
+    fuel_economy_kmpl: 15,
+    wet_weight_kg: 198,
+    seat_height_mm: 850,
+    top_speed_kmh: 299,
+    compression_ratio: "14.0:1",
+    transmission: "6-speed DQS",
+    front_brakes: "Brembo Stylema",
+    rear_brakes: "Single disc",
+    front_suspension: "Ohlins NPX",
+    rear_suspension: "Ohlins TTX",
+    estimated_price_usd: 24495,
+    isVerified: true,
+    description: "Pure racing adrenaline. The peak of Italian performance engineering.",
+    source: 'database',
+    image_url: "https://images.unsplash.com/photo-1614165939020-f71f0c4636d7?q=80&w=800&auto=format&fit=crop",
+    license_class: 'A'
+  }
+];
+
+const MOTO_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    brand: { type: Type.STRING },
+    model: { type: Type.STRING },
+    year: { type: Type.NUMBER },
+    category: { type: Type.STRING },
+    engine_type: { type: Type.STRING },
+    engine_cc: { type: Type.NUMBER },
+    power_hp: { type: Type.NUMBER },
+    torque_nm: { type: Type.NUMBER },
+    fuel_capacity_liters: { type: Type.NUMBER },
+    fuel_economy_kmpl: { type: Type.NUMBER },
+    wet_weight_kg: { type: Type.NUMBER },
+    seat_height_mm: { type: Type.NUMBER },
+    top_speed_kmh: { type: Type.NUMBER },
+    compression_ratio: { type: Type.STRING },
+    transmission: { type: Type.STRING },
+    front_brakes: { type: Type.STRING },
+    rear_brakes: { type: Type.STRING },
+    front_suspension: { type: Type.STRING },
+    rear_suspension: { type: Type.STRING },
+    estimated_price_usd: { type: Type.NUMBER },
+    description: { type: Type.STRING },
+    license_class: { type: Type.STRING, enum: ['A1', 'A2', 'A'] },
+    image_url: { type: Type.STRING },
+  },
+  required: ["brand", "model", "year", "engine_cc", "power_hp", "license_class"],
+};
+
+export const fetchMotorcycleSpecs = async (query: string): Promise<MotorcycleSpecs> => {
+  const lowerQuery = query.toLowerCase();
+  const foundInDb = MOCK_DATABASE.find(bike => 
+    lowerQuery.includes(bike.brand.toLowerCase()) && 
+    lowerQuery.includes(bike.model.toLowerCase())
+  );
+
+  if (foundInDb) return { ...foundInDb, source: 'database' };
+
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: `Provide detailed technical specifications for: "${query}". Determine license_class (A1 if <=125cc & <=15hp, A2 if <=47hp, else A).`,
+      config: {
+        responseMimeType: "application/json",
+        responseSchema: MOTO_SCHEMA,
+      },
+    });
+
+    if (!response.text) throw new Error("No response");
+    return { ...JSON.parse(response.text), source: 'ai' } as MotorcycleSpecs;
+  } catch (error) {
+    throw error;
+  }
+};
